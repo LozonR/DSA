@@ -1,0 +1,141 @@
+Script started on 2025-05-14 13:05:47-04:00 [TERM="alacritty" TTY="/dev/pts/2" COLUMNS="196" LINES="52"]
+[0m[49m[39m[27m[24m[K
+[1A7[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 1[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m                                                                                                                                      [0m[49m[38;5;66m13:05:47[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[0m[49m[39m[27m[24m[53C[?2004h[?25l8[0m[49m[39m[27m[24m[J]2;rileylozon@rileys-laptop:~/Documents/University/Year 1/Semester 3/DSA/Lab 1]1;..r 3/DSA/Lab 1]7;file://rileys-laptop/home/rileylozon/Documents/University/Year%201/Semester%203/DSA/Lab%201\[0m[38;5;31m[49m[39m[27m[24m[1m[7m%[27m[1m[0m                                                                                                                                                                                                   [0m[49m[39m[27m[24m[K[0m[27m[24m[J[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 1[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m[K[134C[0m[49m[38;5;66m13:05:47[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[142D[?1h=[?25h[?2004h c[1m[31mc[0m[39m[1m[31mc[0m[39m[90mlang lab1.c -o lab1 -lm[39m[23D[1m[31mc[1m[31ma[0m[39m[39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [22D[90mrgo run[39m[1m[31mc[1m[31ma[1m[31mt[0m[39m[39m [39m [39m [39m [39m [39m [0m[32mc[0m[32ma[0m[32mt[39m[90m lab1.c[39m[32mt[32m [39m[32mt[39m[39m [39ml[39ma[39mb[39m1[39m.[39mc[4ml[4ma[4mb[4m1[4m.[4mc[24m[?1l>[?2004l
+]2;cat lab1.c]1;cat#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define NUMGENERATED 50
+
+/*
+  Name: Riley Lozon
+  Student id: 110162976
+  Date: 2025/05/12 (Y/M/D)
+*/
+
+struct entry {
+  int firstNumber;
+  int secondNumber;
+  int gcd;
+  int count;
+  int predicted;
+};
+
+void euclidsExtendedAlgorithm(int m, int n, struct entry* entry);
+int min(int a, int b);
+
+int main() {
+  srand(time(NULL));
+
+  struct entry* entries = (struct entry*)malloc(NUMGENERATED*sizeof(struct entry));
+  
+  for (int i = 0; i < NUMGENERATED; i++) {
+    int m = rand() % 1000;
+    int n = rand() % 1000;
+    euclidsExtendedAlgorithm(m, n, &entries[i]);
+  }
+
+  printf("1st num\t\t2nd num\t\tgcd\t\tpredicted\tcount\t\tpredicted max count\n");
+  for (int i = 0; i < NUMGENERATED; i++) {
+    int minNum = min(entries[i].firstNumber, entries[i].secondNumber);
+    int logCount = 2*(int)ceil(log(minNum) / log(2)) + 1;
+    printf("%d\t\t%d\t\t%d\t\t%d\t\t%d\t\t%d\n", entries[i].firstNumber, entries[i].secondNumber, entries[i].gcd, entries[i].predicted, entries[i].count, logCount);
+  }
+}
+
+void euclidsExtendedAlgorithm(int m, int n, struct entry* entry) {
+  entry -> firstNumber = m;
+  entry -> secondNumber = n;
+  
+  int count = 0;
+  // Step 1
+  int uPrime = 1, vPrime = 0;
+  int u = 0, v = 1;
+  int mPrime = m, nPrime = n;
+
+  while (mPrime % nPrime != 0) {
+    // Step 3
+    int t1 = u, t2 = v;
+    u = uPrime - (mPrime / nPrime) * u;
+    v = vPrime - (mPrime / nPrime) * v;
+    uPrime = t1;
+    vPrime = t2;
+
+    // Step 4
+    int r = mPrime % nPrime;
+    mPrime = nPrime;
+    nPrime = r;
+
+    count += 1;
+  }
+
+  entry -> count = count;
+  entry -> gcd = nPrime;
+  entry -> predicted = u*m + v*n;
+}
+
+int min(int a, int b) {
+  return a < b ? a : b;
+}
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                    ]2;rileylozon@rileys-laptop:~/Documents/University/Year 1/Semester 3/DSA/Lab 1]1;..r 3/DSA/Lab 1]7;file://rileys-laptop/home/rileylozon/Documents/University/Year%201/Semester%203/DSA/Lab%201\[0m[27m[24m[J[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 1[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m[K[134C[0m[49m[38;5;66m13:05:51[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[142D[?1h=[?2004hc[1m[31mc[0m[39m[1m[31mc[0m[39m[90mat lab1.c[39m[9D[1m[31mc[1m[31ml[0m[39m[39m [39m [39m [39m [39m [39m [39m [39m [8D[90mang lab1.c -o lab1 -lm[39m[22D[1m[31mc[1m[31ml[1m[31ma[0m[39m[1m[31ma[1m[31mn[0m[39m[1m[31mn[1m[31mg[0m[39m[0m[32mc[0m[32ml[0m[32ma[0m[32mn[0m[32mg[39m[32mg[32m [39m[32mg[39m[39m [39m[4ml[39m[4ma[39m[4mb[39m[4m1[39m[4m.[39m[4mc[24m[39m[1m [0m[1m [39m[1m-[0m[0m [0m-[39ml[39m [39m [39m [39m [39m [39m [39m [39m [39m [9D[90mm[39m[39mm[?1l>[?2004l
+]2;clang lab1.c -lm]1;clang[1m[7m%[27m[1m[0m                                                                                                                                                                                                    ]2;rileylozon@rileys-laptop:~/Documents/University/Year 1/Semester 3/DSA/Lab 1]1;..r 3/DSA/Lab 1]7;file://rileys-laptop/home/rileylozon/Documents/University/Year%201/Semester%203/DSA/Lab%201\[0m[27m[24m[J[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 1[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m[K[134C[0m[49m[38;5;66m13:06:08[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[142D[?1h=[?2004h.[32m.[39m[32m.[39m[90m/lab1[39m[32m.[32m/[39m[4m[32m.[4m[32m/[24m[39m[4m[32m.[4m[32m/[4m[32ma[24m[39m[39m [39m [39m [39m[4m.[39m[4m/[39m[4ma[24m[90m.out[39m[39m.[39mo[39mu[39mt[24m[32m.[24m[32m/[24m[32ma[32m.[32mo[32mu[32mt[39m[?1l>[?2004l
+]2;./a.out]1;./a.out1st num		2nd num		gcd		predicted	count		predicted max count
+124		988		4		4		3		15
+254		627		1		1		6		17
+3		815		1		1		3		5
+934		246		2		2		5		17
+518		386		2		2		4		19
+557		611		1		1		6		21
+683		193		1		1		5		17
+100		201		1		1		2		15
+375		165		15		15		3		17
+341		575		1		1		7		19
+857		928		1		1		4		21
+327		774		3		3		8		19
+520		723		1		1		10		21
+74		320		2		2		3		15
+736		903		1		1		6		21
+92		860		4		4		4		15
+243		699		3		3		4		17
+487		246		1		1		3		17
+514		773		1		1		6		21
+492		384		12		12		4		19
+511		402		1		1		6		19
+995		195		5		5		3		17
+595		447		1		1		3		19
+396		322		2		2		5		19
+612		89		1		1		3		15
+897		469		1		1		7		19
+17		577		1		1		3		11
+243		890		1		1		6		17
+652		670		2		2		4		21
+210		388		2		2		7		17
+573		303		3		3		4		19
+601		168		1		1		8		17
+2		88		2		2		1		3
+414		868		2		2		5		19
+214		258		2		2		5		17
+252		725		1		1		6		17
+660		599		1		1		6		21
+272		607		1		1		6		19
+46		20		2		2		2		11
+930		11		1		1		3		9
+110		179		1		1		7		15
+480		127		1		1		6		15
+756		76		4		4		2		15
+369		760		1		1		6		19
+98		580		2		2		4		15
+501		23		1		1		5		11
+883		102		1		1		6		15
+191		237		1		1		6		17
+542		957		1		1		9		21
+457		756		1		1		8		19
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                    ]2;rileylozon@rileys-laptop:~/Documents/University/Year 1/Semester 3/DSA/Lab 1]1;..r 3/DSA/Lab 1]7;file://rileys-laptop/home/rileylozon/Documents/University/Year%201/Semester%203/DSA/Lab%201\[0m[27m[24m[J[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 1[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m[K[134C[0m[49m[38;5;66m13:06:12[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[142D[?1h=[?2004hl[32ml[39m[32ml[39m[90ms[39m[32ml[32ms[39m[32ml[32ms[32m [39m[32ml[32ms[39m[39m [90m-l[39m[39m-[39ml[?1l>[?2004l
+]2;ls --color=tty -l]1;lstotal 28
+-rwxr-xr-x. 1 rileylozon rileylozon 71776 May 14 13:06 [0m[01;32ma.out[0m
+-rw-r--r--. 1 rileylozon rileylozon  1732 May 14 10:55 lab1.c
+-rw-r--r--. 1 rileylozon rileylozon  8192 May 14 13:06 lab1.txt
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                    ]2;rileylozon@rileys-laptop:~/Documents/University/Year 1/Semester 3/DSA/Lab 1]1;..r 3/DSA/Lab 1]7;file://rileys-laptop/home/rileylozon/Documents/University/Year%201/Semester%203/DSA/Lab%201\[0m[27m[24m[J[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 1[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m[K[134C[0m[49m[38;5;66m13:06:16[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[142D[?1h=[?2004he[1m[31me[0m[39m[1m[31me[0m[39m[90mxit[39m[1m[31me[1m[31mx[0m[39m[0m[32me[0m[32mx[39m[32me[32mx[32mi[39m[1m[31me[1m[31mx[1m[31mi[0m[39m[1m[31mi[1m[31mt[0m[39m[0m[32me[0m[32mx[0m[32mi[0m[32mt[39m[?1l>[?2004l
+]2;exit]1;exit
+Script done on 2025-05-14 13:06:19-04:00 [COMMAND_EXIT_CODE="0"]

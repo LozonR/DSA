@@ -1,0 +1,91 @@
+Given pseudocode written in C:
+  void maxSubsequenceSum(int* sequence, int n) {
+    int start = 0;
+    int end = -1;
+    int i = 1;
+    int j = 1;
+    int maxSum = 0;
+    int sum = 0;
+    while (j <= n) {
+      sum += sequence[j - 1];
+      if (sum > maxSum) {
+        maxSum = sum;
+        start = i;
+        end = j;
+        continue;
+      }
+      if (sum < 0) {
+        i = j + 1;
+        sum = 0;
+      }
+      j += 1;
+    }
+
+    printf("Start: %d\nEnd: %d\nMax Sum: %d", start, end, maxSum);
+  }
+
+Command ran: ./linearTime -1 2 3 -6 7 8 -9 10 -11 6 4
+
+Output:
+  -1 2 3 -6 7 8 -9 10 -11 6 4
+  Start: 2
+  End: 2
+  Max Sum: 2147483646
+
+Expected Output:
+  -1 2 3 -6 7 8 -9 10 -11 6 4
+  Start: 5
+  End: 8
+  Max Sum: 16
+
+Fixed Code:
+  void maxSubsequenceSum(int* sequence, int n) {
+    int start = 0;
+    int end = -1;
+    int i = 1;
+    int j = 1;
+    int maxSum = 0;
+    int sum = 0;
+    while (j <= n) {
+      sum += sequence[j - 1];
+      if (sum > maxSum) {
+        maxSum = sum;
+        start = i;
+        end = j;                    // Removed `continue;`
+      }
+      if (sum < 0) {
+        i = j + 1;
+        sum = 0;
+      }
+      j += 1;
+    }
+
+    printf("Start: %d\nEnd: %d\nMax Sum: %d\n", start, end, maxSum);
+  }
+
+Alternate Fixed Code:
+  void maxSubsequenceSum(int* sequence, int n) {
+    int start = 0;
+    int end = -1;
+    int i = 1;
+    int j = 1;
+    int maxSum = 0;
+    int sum = 0;
+    while (j <= n) {
+      sum += sequence[j - 1];
+      if (sum > maxSum) {
+        maxSum = sum;
+        start = i;
+        end = j;
+        j += 1;                     // Added `j += 1;`
+        continue;
+      }
+      if (sum < 0) {
+        i = j + 1;
+        sum = 0;
+      }
+      j += 1;
+    }
+
+    printf("Start: %d\nEnd: %d\nMax Sum: %d\n", start, end, maxSum);
+  }

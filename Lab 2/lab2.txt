@@ -1,0 +1,78 @@
+Script started on 2025-05-21 13:28:35-04:00 [TERM="alacritty" TTY="/dev/pts/2" COLUMNS="232" LINES="60"]
+[0m[49m[39m[27m[24m[K
+[1A7[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 2[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m                                                                                                                                                                          [0m[49m[38;5;66m13:28:35[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[0m[49m[39m[27m[24m[53C[?2004h[?25l8[0m[49m[39m[27m[24m[J]2;rileylozon@rileys-laptop:~/Documents/University/Year 1/Semester 3/DSA/Lab 2]1;..r 3/DSA/Lab 2]7;file://rileys-laptop/home/rileylozon/Documents/University/Year%201/Semester%203/DSA/Lab%202\[0m[38;5;31m[49m[39m[27m[24m[1m[7m%[27m[1m[0m                                                                                                                                                                                                                                       [0m[49m[39m[27m[24m[K[0m[27m[24m[J[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 2[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m[K[170C[0m[49m[38;5;66m13:28:35[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[178D[?1h=[?25h[?2004hc[1m[31mc[0m[39m[1m[31mc[0m[39m[90mlang lab2.c -o lab2[39m[19D[1m[31mc[1m[31ma[0m[39m[39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [18D[90mrgo run[39m[1m[31mc[1m[31ma[1m[31mt[0m[39m[39m [39m [39m [39m [39m [39m [0m[32mc[0m[32ma[0m[32mt[39m[90m onedark.toml > funny.txt[39m[25D[32mt[32m [39m[32mt[39m[39m [39ml[39ma[39mb[39m2[39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [20D[4ml[4ma[4mb[4m2[24m[24ml[24ma[24mb[24m2
+[J[01;32mlab2[0m*     [Jlab2.c    [Jlab2.txt[J[A[0m[27m[24m[0m[39m[49m[53C[32mcat[39m lab2[K[162C[0m[49m[38;5;66m13:28:35[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[0m[39m[49m[170D[4ml[4ma[4mb[4m2[24m
+[J[7mlab2*   [0m  [Jlab2.c    [Jlab2.txt[J[A[0m[27m[24m[0m[39m[49m[53C[32mcat[39m [4mlab2[24m[K[162C[0m[49m[38;5;66m13:28:35[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[0m[39m[49m[170D
+[7mlab2*   [0m  [7mlab2*   [0m  [A[0m[27m[24m[0m[39m[49m[53C[32mcat[39m [4mlab2[24m[K[162C[0m[49m[38;5;66m13:28:35[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[0m[39m[49m[170D[4m2[4m.c[24m
+[10C[7mlab2.c  [0m  [01;32mlab2[0m*     [A[0m[27m[24m[0m[39m[49m[53C[32mcat[39m [4mlab2.c[24m[K[160C[0m[49m[38;5;66m13:28:35[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[0m[39m[49m[168D
+[J[A[63C[1m [0m[0m [?1l>[?2004l
+[J]2;cat lab2.c]1;cat#include <stdio.h>
+#include <time.h>
+#include <stdlib.h>
+
+#define SEQ_COUNT 10
+#define LENGTH 15
+#define MAX 99
+#define MIN -99
+
+typedef struct seq {
+  int value;
+  int startIndex;
+  int segmentSum;
+} sequence;
+
+void maxSubseqSum();
+
+int main() {
+  srand(time(NULL));
+  for (int i = 0; i < SEQ_COUNT; i++) {
+    printf("%d: ", i + 1);
+    maxSubseqSum();
+  }
+}
+
+void maxSubseqSum() {
+  sequence a[LENGTH];
+
+  for (int i = 0; i < LENGTH; i++) {
+    a[i].value = rand() % (MAX - MIN + 1) + MIN;
+
+    printf("%d ", a[i].value);
+    
+    if (a[i].value < 0) {
+      a[i].segmentSum = 0;
+      a[i].startIndex = LENGTH;
+    }
+    else {
+      a[i].segmentSum = a[i].value;
+      a[i].startIndex = i;
+    }
+  }
+
+  int max = a[0].value;
+  int maxStart = LENGTH;
+  int maxEnd = 0;
+    
+  for (int i = 1; i < LENGTH; i++) {
+    if (a[i].value + a[i - 1].segmentSum > 0 && a[i - 1].startIndex != LENGTH) {
+      a[i].startIndex = a[i - 1].startIndex;
+      a[i].segmentSum = a[i].value + a[i - 1].segmentSum;
+      if (a[i].segmentSum > max) {
+        max = a[i].segmentSum;
+        maxStart = a[i].startIndex;
+        maxEnd = i;
+      }
+    }
+  }
+
+  printf("\n\tMax Sum: %d\n\tStart: %d\n\tEnd: %d\n", max, maxStart + 1, maxEnd + 1);
+}
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                                                        ]2;rileylozon@rileys-laptop:~/Documents/University/Year 1/Semester 3/DSA/Lab 2]1;..r 3/DSA/Lab 2]7;file://rileys-laptop/home/rileylozon/Documents/University/Year%201/Semester%203/DSA/Lab%202\[0m[27m[24m[J[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 2[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m[K[170C[0m[49m[38;5;66m13:28:43[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[178D[?1h=[?2004hg[32mg[39m[32mg[39m[90mcd 1 2[39m[39m [39m [39m [39m [39m [39m [39m c[1m[31mc[0m[39m[1m[31mc[0m[39m[90mat lab2.c[39m[9D[1m[31mc[1m[31ml[0m[39m[39m [39m [39m [39m [39m [39m [39m [39m [8D[90mang lab2.c -o lab2[39m[18D[39ma[39mn[39mg[39m [39ml[39ma[39mb[39m2[39m.[39mc[39m [39m-[39mo[39m [39ml[39ma[39mb[39m2[20D[0m[32mc[0m[32ml[32ma[32mn[32mg[39m [4ml[4ma[4mb[4m2[4m.[4mc[24m[4C[4ml[4ma[4mb[4m2[24m[?1l>[?2004l
+]2;clang lab2.c -o lab2]1;clang[1m[7m%[27m[1m[0m                                                                                                                                                                                                                                        ]2;rileylozon@rileys-laptop:~/Documents/University/Year 1/Semester 3/DSA/Lab 2]1;..r 3/DSA/Lab 2]7;file://rileys-laptop/home/rileylozon/Documents/University/Year%201/Semester%203/DSA/Lab%202\[0m[27m[24m[J[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 2[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m[K[170C[0m[49m[38;5;66m13:29:07[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[178D[?1h=[?2004hl[32ml[39m[32ml[39m[90ms -l[39m[32ml[32ms[39m[32ml[32ms[32m [39m[32ml[32ms[39m[39m [39m-[39ml[?1l>[?2004l
+]2;ls --color=tty -l]1;lstotal 24
+-rwxr-xr-x. 1 rileylozon rileylozon 71640 May 21 13:29 [0m[01;32mlab2[0m
+-rw-r--r--. 1 rileylozon rileylozon  1228 May 21 13:27 lab2.c
+-rw-r--r--. 1 rileylozon rileylozon  4096 May 21 13:28 lab2.txt
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                                                        ]2;rileylozon@rileys-laptop:~/Documents/University/Year 1/Semester 3/DSA/Lab 2]1;..r 3/DSA/Lab 2]7;file://rileys-laptop/home/rileylozon/Documents/University/Year%201/Semester%203/DSA/Lab%202\[0m[27m[24m[J[0m[49m[39m[0m[49m[38;5;31m[1m[38;5;31m[38;5;39m~[0m[38;5;39m[49m[38;5;31m/Documents/University/Year 1/Semester 3/DSA/[1m[38;5;31m[38;5;39mLab 2[0m[38;5;39m[49m[38;5;31m[0m[38;5;31m[49m[38;5;31m[0m[38;5;31m[49m [0m[38;5;31m[49m[38;5;76m❯[0m[38;5;76m[49m[38;5;76m[0m[38;5;76m[49m[30m[0m[30m[49m[39m [0m[49m[39m[K[170C[0m[49m[38;5;66m13:29:12[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[38;5;66m[0m[38;5;66m[49m[39m[178D[?1h=[?2004he[1m[31me[0m[39m[1m[31me[0m[39m[90mcho $PATH[39m[9D[1m[31me[1m[31mx[0m[39m[39m [39m [39m [39m [39m [39m [39m [39m [8D[0m[32me[0m[32mx[39m[90mport PKG_CONFIG_PATH=/usr/lib64/pkgconfig/openssl.pc[39m[52D[32me[32mx[32mi[39m[39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [39m [51D[1m[31me[1m[31mx[1m[31mi[0m[39m[90mt[39m[1m[31mi[1m[31mt[0m[39m[0m[32me[0m[32mx[0m[32mi[0m[32mt[39m[?1l>[?2004l
+]2;exit]1;exit
+Script done on 2025-05-21 13:29:16-04:00 [COMMAND_EXIT_CODE="0"]

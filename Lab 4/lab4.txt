@@ -1,0 +1,107 @@
+Script started on 2025-06-07 15:15:26-04:00 [TERM="alacritty" TTY="/dev/pts/2" COLUMNS="196" LINES="52"]
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                    [0m[27m[24m[J[rileylozon@rileys-laptop]~/Documents/University/Year 1/Semester 3/DSA/Lab 4% [K[?2004hccat lab4
+[Jlab4*     lab4.c    lab4.txt[A[0m[27m[24m[78Ccat lab4[K.c[?2004l
+[J#include <stdio.h>
+#include <time.h>
+#include <unistd.h>
+
+#define F0 0
+#define F1 1
+
+long long int recursiveFib(int n);
+long long int iterativeFib(int n);
+long long int dpRecursiveFib(int n, long long int* dp);
+void run(int fibn);
+long get_nanos(void);
+
+int main(void) {
+  int fibn;
+  printf("Calculate which fib? ");
+  scanf("%d", &fibn);
+  run(fibn);
+}
+
+void run(int fibn) {
+  long startRecursive = get_nanos();
+  printf("Recursive   : %lld\n", recursiveFib(fibn));
+  long endRecursive = get_nanos();
+
+  sleep(1);
+  
+  long startIterative = get_nanos();
+  printf("Iterative   : %lld\n", iterativeFib(fibn));
+  long endIterative = get_nanos();
+
+  sleep(1);
+
+  long long int dp[fibn + 1];
+  for (int i = 0; i < fibn + 1; i++) {
+    dp[i] = 0;
+  }
+  dp[1] = 1;
+
+  long dpStart = get_nanos();
+  printf("DP Recursive: %lld\n\n", dpRecursiveFib(fibn, dp));
+  long dpEnd = get_nanos();
+
+
+  printf("Recursive   : %ld ns\nIterative   : %ld ns\nDP Recursive: %ld ns\n", endRecursive - startRecursive, endIterative - startIterative, dpEnd - dpStart);
+}
+
+long long int recursiveFib(int n) {
+  if (n <= 1) {
+    return n;
+  }
+  return recursiveFib(n - 1) + recursiveFib(n - 2);
+}
+
+long long int iterativeFib(int n) {
+  long long int f0 = F0;
+  long long int f1 = F1;
+  for (int i = 0; i < n; i++) {
+    int temp = f0;
+    f0 = f1;
+    f1 += temp;
+  }
+  return f0;
+}
+
+long long int dpRecursiveFib(int n, long long int* dp) {
+  if (dp[n] != 0) return dp[n];
+  if (n <= 1) return n;
+  return dp[n] = dpRecursiveFib(n - 1, dp) + dpRecursiveFib(n - 2, dp);
+}
+
+long get_nanos(void) {
+    struct timespec ts;
+    timespec_get(&ts, TIME_UTC);
+    return (long)ts.tv_sec * 1000000000L + ts.tv_nsec;
+}
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                    [0m[27m[24m[J[rileylozon@rileys-laptop]~/Documents/University/Year 1/Semester 3/DSA/Lab 4% [K[?2004hggcc  g  cclang lab4
+[Jlab4*     lab4.c    lab4.txt[A[0m[27m[24m[78Cclang lab4[K.c -o lab4[?2004l
+[J[1m[7m%[27m[1m[0m                                                                                                                                                                                                    [0m[27m[24m[J[rileylozon@rileys-laptop]~/Documents/University/Year 1/Semester 3/DSA/Lab 4% [K[?2004h../lab4[1m [0m[0m [?2004l
+Calculate which fib? 30
+Recursive   : 832040
+Iterative   : 832040
+DP Recursive: 832040
+
+Recursive   : 5966280 ns
+Iterative   : 18708 ns
+DP Recursive: 18458 ns
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                    [0m[27m[24m[J[rileylozon@rileys-laptop]~/Documents/University/Year 1/Semester 3/DSA/Lab 4% [K[?2004h./lab4[?2004l
+Calculate which fib? 35
+Recursive   : 9227465
+Iterative   : 9227465
+DP Recursive: 9227465
+
+Recursive   : 92903084 ns
+Iterative   : 18166 ns
+DP Recursive: 19500 ns
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                    [0m[27m[24m[J[rileylozon@rileys-laptop]~/Documents/University/Year 1/Semester 3/DSA/Lab 4% [K[?2004hlls -l[?2004l
+total 24
+-rwxr-xr-x. 1 rileylozon rileylozon 71808 Jun  7 15:15 [0m[01;32mlab4[0m
+-rw-r--r--. 1 rileylozon rileylozon  1681 Jun  7 14:15 lab4.c
+-rw-r--r--. 1 rileylozon rileylozon  4096 Jun  7 15:16 lab4.txt
+[1m[7m%[27m[1m[0m                                                                                                                                                                                                    [0m[27m[24m[J[rileylozon@rileys-laptop]~/Documents/University/Year 1/Semester 3/DSA/Lab 4% [K[?2004heexit[?2004l
+
+Script done on 2025-06-07 15:16:17-04:00 [COMMAND_EXIT_CODE="0"]

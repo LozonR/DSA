@@ -1,0 +1,177 @@
+Script started on 2025-07-15 10:30:34-04:00 [TERM="alacritty" TTY="/dev/pts/2" COLUMNS="107" LINES="34"]
+/run/me/r/Homework/Year 1/Semester 3/DSA/Lab 9 ❯ cat lab9.c                                       10:30:34
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/time.h>
+#include <time.h>
+
+#define MAX 1000
+#define MIN -1000
+#define SHOW_SORTED_MAX 100
+#define SEC_TO_MICROSEC 1000000
+
+void heapSort(int[], int);
+void buildHeap(int[], int);
+void heapify(int[], int, int);
+void swap(int*, int*);
+
+void quickSort(int[], int, int);
+int partition(int[], int, int);
+
+void printArray(int[], int);
+
+int main() {
+  struct timeval stopHeap, startHeap, stopQuick, startQuick;
+
+  int n;
+
+  srand(time(NULL));
+
+  printf("Input length of array: ");
+  scanf("%d", &n);
+
+  int a[n];
+  int aHeap[n];
+
+
+  for (int i = 0; i < n; i++) {
+    a[i] = rand() % (MAX - MIN + 1) + MIN;
+    aHeap[i] = a[i];
+  }
+
+  gettimeofday(&startHeap, NULL);
+  heapSort(aHeap, n);
+  gettimeofday(&stopHeap, NULL);
+
+  gettimeofday(&startQuick, NULL);
+  quickSort(a, 0, n - 1);
+  gettimeofday(&stopQuick, NULL);
+
+
+  if (n <= SHOW_SORTED_MAX) {
+    printf("Heap Sort: [");
+    for (int i = 0; i < n; i++) {
+      printf("%d", aHeap[i]);
+      if (i != n - 1) printf(", ");
+    }
+    puts("]");
+
+    printf("Quick Sort: [");
+    for (int i = 0; i < n; i++) {
+      printf("%d", a[i]);
+      if (i != n - 1) printf(", ");
+    }
+    puts("]");
+    return 0;
+  }
+
+  long unsigned insertTime = SEC_TO_MICROSEC * (stopHeap.tv_sec - startHeap.tv_sec) + (stopHeap.tv_usec - startHeap.tv_usec);
+  long unsigned quickTime = SEC_TO_MICROSEC * (stopQuick.tv_sec - startQuick.tv_sec) + (stopQuick.tv_usec - startQuick.tv_usec);
+
+
+  printf("Time taken:\n\tHeap Sort: %luμs\n\tQuick Sort: %luμs\n", insertTime, quickTime);
+
+}
+
+void heapSort(int A[], int n) {
+  buildHeap(A, n);
+  int i = n - 1;
+  while (i > 0) {
+    swap(&A[0], &A[i]);
+    heapify(A, 0, i - 1);
+    i -= 1;
+  }
+}
+
+void buildHeap(int A[], int n) {
+  for (int i = n - 1; i >= 0; i--) {
+    heapify(A, i, n);
+  }
+}
+
+void heapify(int A[], int i, int j) {
+  int k;
+
+  if (j < 2*i) {
+    return;
+  }
+  if (j == 2*i) {
+    k = 2*i;
+  }
+  if (j > 2*i) {
+    k = 2*i;
+    if (A[2*i] < A[2*i + 1]) {
+      k += 1;
+    }
+  }
+  if (A[k] > A[i]) {
+    swap(&A[i], &A[k]);
+    heapify(A, k, j);
+  }
+}
+
+int partition(int a[], int p, int q) {
+  int c = a[p];
+  int lp = p - 1;
+  int rp = q + 1;
+  while (lp < rp) {
+    do {
+      lp += 1;
+    } while (a[lp] < c);
+    do {
+      rp -= 1;
+    } while (a[rp] > c);
+    if (lp < rp) {
+      // Swap without temp variable
+      a[lp] = a[lp] ^ a[rp];
+      a[rp] = a[lp] ^ a[rp];
+      a[lp] = a[lp] ^ a[rp];
+    }
+  }
+  return rp;
+}
+
+void quickSort(int a[], int p, int q) {
+  if (p < q) {
+    int r = partition(a, p, q);
+    quickSort(a, p, r);
+    quickSort(a, r + 1, q);
+  }
+  else {
+    return;
+  }
+}
+
+void swap(int* i, int* j) {
+  *i = *i ^ *j;
+  *j = *i ^ *j;
+  *i = *i ^ *j;
+}
+
+void printArray(int A[], int n) {
+  printf("[");
+  for (int i = 0; i < n; i++) {
+    printf("%d", A[i]);
+    if (i != n - 1) printf(", ");
+  }
+  printf("]\n");
+}
+/run/me/r/H/Year 1/Semester 3/DSA/Lab 9 ❯ clang lab9.c -o lab9                                    10:30:39
+/run/me/r/H/Year 1/Semester 3/DSA/Lab 9 ❯ ./lab9                                                  10:30:49
+Input length of array: 10
+Heap Sort: [-882, -750, -599, -426, -423, -273, -206, 336, 349, 435]
+Quick Sort: [-882, -750, -599, -426, -423, -273, -206, 336, 349, 435]
+/run/me/r/H/Year 1/Semester 3/DSA/Lab 9 ❯ ./lab9                                                  10:31:00
+Input length of array: 1000
+Time taken:
+        Heap Sort: 177μs
+        Quick Sort: 100μs
+/run/me/r/H/Year 1/Semester 3/DSA/Lab 9 ❯ ls -l                                                   10:31:04
+total 160
+-rwxr-xr-x. 1 rileylozon rileylozon 71992 Jul 15 10:30 lab9
+-rwxr-xr-x. 1 rileylozon rileylozon  2907 Jul 15 10:27 lab9.c
+-rwxr-xr-x. 1 rileylozon rileylozon  8192 Jul 15 10:30 lab9.txt
+/run/me/r/H/Year 1/Semester 3/DSA/Lab 9 ❯ exit                                                    10:31:09
+
+Script done on 2025-07-15 10:31:16-04:00 [COMMAND_EXIT_CODE="0"]
